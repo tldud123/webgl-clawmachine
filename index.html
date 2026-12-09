@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미니 인형뽑기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>미니 인형뽑기</h1>
+      <div class="points"><span>점수</span><output id="score" aria-label="점수">0</output><span>/ 3</span></div>
+    </header>
+    <div class="machine-view">
+      <canvas id="scene" tabindex="-1" width="960" height="600" role="img" aria-label="코랄색 인형뽑기 기계, 선물상자 세 개와 왼쪽 앞 배출구"></canvas>
+      <p id="webgl-error" role="alert" hidden>WebGL을 시작하지 못했습니다. 브라우저에서 그래픽 가속을 사용할 수 있는지 확인해 주세요.</p>
+    </div>
+    <div class="controls">
+      <div class="direction" role="group" aria-label="집게 이동">
+        <button data-key="ArrowLeft" type="button" aria-label="왼쪽">←</button>
+        <button data-key="ArrowUp" type="button" aria-label="뒤로">↑</button>
+        <button data-key="ArrowDown" type="button" aria-label="앞으로">↓</button>
+        <button data-key="ArrowRight" type="button" aria-label="오른쪽">→</button>
+      </div>
+      <button id="act" type="button"><span>집기</span> <kbd>Space</kbd></button>
+      <button id="view" type="button" aria-pressed="false">위에서 보기 <kbd>V</kbd></button>
+      <button id="reset" type="button">다시 시작</button>
+      <p id="status" role="status">방향키로 집게를 움직이세요. 상자 위에서 집을 수 있어요.</p>
+    </div>
+  </main>
+  <script id="vertex-shader" type="x-shader/x-vertex">
+attribute vec3 aPosition;
+attribute float aShade;
+uniform mat4 uMatrix;
+varying float vShade;
+void main() {
+    vShade = aShade;
+    gl_Position = uMatrix * vec4(aPosition, 1.0);
+}
+  </script>
+  <script id="fragment-shader" type="x-shader/x-fragment">
+precision mediump float;
+uniform vec4 uColor;
+varying float vShade;
+void main() {
+    gl_FragColor = vec4(uColor.rgb * vShade, uColor.a);
+}
+  </script>
+  <script src="Common/webgl-utils.js"></script>
+  <script src="Common/initShaders.js"></script>
+  <script src="Common/MV.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

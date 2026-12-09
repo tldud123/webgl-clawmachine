@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color: #392823;
+  background: #f5eee4;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 32px, 900px); margin: 28px auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 11px; }
+h1 { margin: 0; font-size: clamp(24px, 5vw, 34px); letter-spacing: -.07em; }
+.points { display: flex; align-items: baseline; gap: 9px; color: #74574e; font-size: 14px; white-space: nowrap; }
+.points output { color: #8c3e30; font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.machine-view { position: relative; overflow: hidden; border: 1px solid #dfcaba; border-radius: 14px; background: #f5e9d9; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+#webgl-error { position: absolute; inset: 20px 15px auto; border-radius: 8px; background: #fff7ee; padding: 14px; color: #8a2e27; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px; }
+.direction { display: flex; gap: 5px; }
+button { min-height: 44px; padding: 0 13px; border-radius: 8px; border: 1px solid #e0cdba; background: #fffaf1; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+button:focus-visible { outline: 3px solid #8a4635; outline-offset: 2px; }
+button:disabled { opacity: .52; cursor: default; }
+.direction button { min-width: 44px; padding: 0; font-size: 20px; touch-action: none; user-select: none; }
+#view[aria-pressed="true"] { color: #fffaf1; background: #526d66; border-color: #526d66; }
+#act { background: #884330; border-color: #884330; color: #fff7ed; min-width: 114px; }
+kbd { font-size: 11px; margin-left: 4px; }
+#status { flex: 1 1 100%; margin: 2px 0 0; font-size: 14px; color: #67483d; }
+@media (max-width: 460px) {
+  main { width: calc(100% - 20px); margin-block: 12px; }
+  .controls { gap: 6px; }
+  #act { min-width: 75px; }
+  kbd { display: none; }
+}
