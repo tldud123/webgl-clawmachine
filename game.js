@@ -13,7 +13,7 @@
     const rows = [-1.5,-.5,.5,1.5];
     const chute = { x:-2, z:1.5 };
     const raised = 1.97;
-    const deliveryChance = .70;
+    const deliveryChance = .50;
     const gripHeight = .89;
     const moveSpeed = 1.8; // XZ 평면에서 초당 이동 거리
     const inputs = new Map();
