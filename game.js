@@ -45,7 +45,7 @@
         inputs.clear();
         lastMoveTime = performance.now();
         game = {
-            x:-1, y:raised, z:-.5, topView:false, held:null, openness:1,
+            x:chute.x, y:raised, z:chute.z, topView:false, held:null, openness:1,
             points:0, motion:null, gripOffsetX:0, gripOffsetZ:0, trayPrize:null,
             prizes:prizeSetup.map(prize => ({ ...prize, y:0, delivered:false }))
         };
