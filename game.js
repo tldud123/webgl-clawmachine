@@ -13,7 +13,6 @@
     const rows = [-1.5,-.5,.5,1.5];
     const chute = { x:-2, z:1.5 };
     const raised = 1.97;
-    const deliveryChance = .50;
     const gripHeight = .89;
     const moveSpeed = 1.8; // XZ 평면에서 초당 이동 거리
     const inputs = new Map();
@@ -164,7 +163,8 @@
             return;
         }
         game.held = prize;
-        const chance = deliveryChance*Math.min(1,coverage/.5);
+        // 80%를 넘긴 부분은 절반만 반영해 전체가 겹쳐도 성공률은 최대 90%다.
+        const chance = coverage <= .8 ? coverage : Math.min(.9, .8 + (coverage - .8) / 2);
         const offsetX = prize.x-game.x;
         const offsetZ = prize.z-game.z;
         game.gripOffsetX = offsetX;
