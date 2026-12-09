@@ -7,6 +7,7 @@
     const viewButton = document.querySelector("#view");
     const score = document.querySelector("#score");
     const status = document.querySelector("#status");
+    const percent = new Intl.NumberFormat("ko-KR", { style:"percent", maximumFractionDigits:1 });
     const arrows = [...document.querySelectorAll("[data-key]")];
     const directions = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
     const columns = [-2,-1,0,1,2];
@@ -38,14 +39,14 @@
         for (const button of arrows) button.disabled = locked;
         action.disabled = locked;
         score.value = game.points;
-        if (message) status.textContent = message;
+        if (message) status.textContent = game.aimResult ? message + " · " + game.aimResult : message;
     }
     function reset() {
         inputs.clear();
         lastMoveTime = performance.now();
         game = {
             x:chute.x, y:raised, z:chute.z, topView:false, held:null, openness:1,
-            points:0, motion:null, gripOffsetX:0, gripOffsetZ:0, trayPrize:null,
+            points:0, aimResult:"", motion:null, gripOffsetX:0, gripOffsetZ:0, trayPrize:null,
             prizes:prizeSetup.map(prize => ({ ...prize, y:0, delivered:false }))
         };
         viewButton.setAttribute("aria-pressed","false");
@@ -132,6 +133,7 @@
         updateControls(game.held.name + "를 잡았어요. 배출구로 자동 이동 중");
     }
     function grab() {
+        game.aimResult = "";
         advanceMovement();
         inputs.clear();
         animateTo({ y:gripHeight },.57,() => {
@@ -158,13 +160,14 @@
                 coverage = fraction;
             }
         }
+        // 80%를 넘긴 부분은 절반만 반영해 전체가 겹쳐도 성공률은 최대 90%다.
+        const chance = coverage <= .8 ? coverage : Math.min(.9, .8 + (coverage - .8) / 2);
+        game.aimResult = "겹친 면적 " + percent.format(coverage) + " · 뽑힐 확률 " + percent.format(chance);
         if (!prize) {
             raiseAfterMiss("집게 아래에 상자가 없어요. 상자 위에서 다시 시도하세요.");
             return;
         }
         game.held = prize;
-        // 80%를 넘긴 부분은 절반만 반영해 전체가 겹쳐도 성공률은 최대 90%다.
-        const chance = coverage <= .8 ? coverage : Math.min(.9, .8 + (coverage - .8) / 2);
         const offsetX = prize.x-game.x;
         const offsetZ = prize.z-game.z;
         game.gripOffsetX = offsetX;
