@@ -19,9 +19,9 @@
     const inputs = new Map();
     let lastMoveTime = performance.now();
     const prizeSetup = [
-        { name:"빨간 상자", x:-1,z:-.5, color:"d86568", lid:"eb8580" },
-        { name:"파란 상자", x:2,z:-.5, color:"5596cc", lid:"79b9e5" },
-        { name:"노란 상자", x:1,z:.5, color:"dea338", lid:"f2c75f" }
+        { name:"빨간 상자", x:-1,z:-.5, color:"ef8c84" },
+        { name:"파란 상자", x:2,z:-.5, color:"79b8e1" },
+        { name:"노란 상자", x:1,z:.5, color:"f9ca50" }
     ];
     let render;
     let game;
@@ -46,7 +46,7 @@
         lastMoveTime = performance.now();
         game = {
             x:-1, y:raised, z:-.5, topView:false, held:null, openness:1,
-            points:0, motion:null, gripOffsetX:0, gripOffsetZ:0,
+            points:0, motion:null, gripOffsetX:0, gripOffsetZ:0, trayPrize:null,
             prizes:prizeSetup.map(prize => ({ ...prize, y:0, delivered:false }))
         };
         viewButton.setAttribute("aria-pressed","false");
@@ -179,17 +179,23 @@
         animateTo({ y:1.35 },.38,() => {
             updateControls("배출구에서 집게발을 여는 중");
             const prize = game.held;
-            dropBox(chute,-.65,{ openness:1 },() => releasePrize(prize));
+            game.trayPrize = null;
+            dropBox(chute,-1.07,{ openness:1 },() => releasePrize(prize));
         });
         updateControls("상자를 배출구에 내려놓는 중");
     }
     function releasePrize(prize) {
         prize.delivered = true;
+        game.trayPrize = prize;
         game.points += 1;
         animateTo({ y:raised },.55,() => {
             updateControls(game.points === prizeSetup.length
                 ? "상자 세 개를 모두 뽑았어요!"
                 : prize.name + " 배출 성공. 점수 1점 추가!");
+        },t => {
+            // 투입구 아래에 떨어진 상자가 전면 수령칸으로 미끄러져 나온다.
+            prize.x = chute.x + .42*t;
+            prize.z = chute.z + .49*t;
         });
         updateControls("배출 성공. 집게가 올라오는 중");
     }
